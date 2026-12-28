@@ -12,6 +12,7 @@ import { getFrontendMessages } from '@/utilities/i18n'
 import { plural } from '@/utilities/plural'
 import type { Event, Media as MediaType } from '@/payload-types'
 import { getPreviewAwareServerURL } from '@/utilities/getURL'
+import { defaultOgImage } from '@/utilities/defaultOgImage'
 import { AccentLine } from '@/components/brand'
 import {
   formatEventDate,
@@ -312,7 +313,7 @@ export async function generateMetadata({ params: paramsPromise }: Args): Promise
 
   const url = eventPageUrl(locale, event.slug)
   const cover = event.cover && typeof event.cover === 'object' ? (event.cover as MediaType) : null
-  const imagePath = cover?.sizes?.og?.url || cover?.url || '/og-image.webp'
+  const imagePath = cover?.sizes?.og?.url || cover?.url || defaultOgImage
   const image = new URL(imagePath, new URL(url).origin).href
   const title = `${event.title} | Залізна Зміна`
   const description = event.description || formatEventRange(event, locale)

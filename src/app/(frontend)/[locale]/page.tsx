@@ -4,7 +4,6 @@ import { HomePage } from '@/components/Home'
 import { resolveCalendarContent } from '@/components/Home/content'
 import { getCachedGlobal } from '@/utilities/getGlobals'
 import { mergeOpenGraph } from '@/utilities/mergeOpenGraph'
-import { getServerSideURL } from '@/utilities/getURL'
 import { Suspense } from 'react'
 import { NewsSectionServer, NewsSectionSkeleton } from '@/components/Home/NewsServer'
 import { CoursesGridServer, CoursesGridSkeleton } from '@/components/Home/CoursesServer'
@@ -77,7 +76,6 @@ export async function generateMetadata({ params: paramsPromise }: Args): Promise
       title,
       description,
       url: '/',
-      images: [{ url: `${getServerSideURL()}/og-image.webp` }],
     }),
   }
 }

@@ -28,6 +28,7 @@ import { HomeSettings } from './HomeSettings/config'
 import { plugins } from './plugins'
 import { defaultLexical } from '@/fields/defaultLexical'
 import { getServerSideURL } from './utilities/getURL'
+import { defaultOgImage } from './utilities/defaultOgImage'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -72,7 +73,7 @@ export default buildConfig({
       ],
       openGraph: {
         description: 'Панель адміністратора навчальної платформи «Залізна Зміна»',
-        images: [{ height: 630, url: '/og-image.webp', width: 1200 }],
+        images: [{ height: 630, url: defaultOgImage, width: 1200 }],
         siteName: 'Залізна Зміна',
         title: 'Панель адміністратора — Залізна Зміна',
       },
